@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_inherit_ai_agent" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.ai.agent</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_ai_sessions" type="object" class="oe_stat_button" icon="fa-android" invisible="ai_session_count == 0">
+                    <field name="ai_session_count" widget="statinfo" string="AI Chats"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="AI Agent &amp; Meta" name="ai_agent_settings">
+                    <group>
+                        <group string="AI Access Permission">
+                            <field name="enable_ai_agent" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Meta Channels Mapping">
+                            <field name="whatsapp_number" placeholder="+94771234567"/>
+                            <field name="meta_psid" placeholder="Facebook PSID / Instagram ID"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
