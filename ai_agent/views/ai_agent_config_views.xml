@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- AI Agent Config Form View -->
+    <record id="view_ai_agent_config_form" model="ir.ui.view">
+        <field name="name">ai.agent.config.form</field>
+        <field name="model">ai.agent.config</field>
+        <field name="arch" type="xml">
+            <form string="AI Agent Settings">
+                <header>
+                    <button name="action_open_chat" type="object" string="Chat with Agent" class="btn-primary" icon="fa-comments"/>
+                    <button name="action_test_ai_connection" type="object" string="Test Agent Key" class="btn-secondary" icon="fa-key"/>
+                    <button name="action_generate_new_verify_token" type="object" string="Generate Meta Verify Token" class="btn-secondary" icon="fa-refresh" confirm="Are you sure you want to regenerate the Meta Verify Token? You must update it in Meta Dashboard."/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-comments" type="object" name="action_open_chat">
+                            <field name="total_conversations_count" widget="statinfo" string="Chat Sessions"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Agent Name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Odoo AI Copilot"/>
+                        </h1>
+                        <field name="description" placeholder="e.g. Your intelligent assistant for ERP data, orders, HR, and workflow support..."/>
+                    </div>
+                    <group>
+                        <group string="Primary Agent Key &amp; Appearance">
+                            <field name="agent_key" password="True" placeholder="Paste your Agent Key / API Key here (OpenAI / DeepSeek / Gemini / Claude)..."/>
+                            <field name="image_1920" widget="image" class="oe_avatar"/>
+                            <field name="tag_1" placeholder="e.g. Natural Language ERP Search"/>
+                            <field name="tag_2" placeholder="e.g. Business Copilot"/>
+                        </group>
+                        <group string="Status &amp; Company">
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- AI Engine Tab -->
+                        <page string="AI Engine &amp; Model" name="ai_engine">
+                            <group>
+                                <group string="AI Provider Selection">
+                                    <field name="ai_provider" widget="radio"/>
+                                </group>
+                                <group string="Model Parameters">
+                                    <field name="temperature" widget="float"/>
+                                    <field name="max_tokens"/>
+                                    <field name="memory_messages_count"/>
+                                </group>
+                            </group>
+
+                            <group invisible="ai_provider != 'openai'" string="OpenAI Configuration">
+                                <field name="openai_api_key" password="True" placeholder="sk-proj-... (or uses Primary Agent Key)"/>
+                                <field name="openai_model"/>
+                            </group>
+
+                            <group invisible="ai_provider != 'deepseek'" string="DeepSeek Configuration">
+                                <field name="deepseek_api_key" password="True" placeholder="sk-... (or uses Primary Agent Key)"/>
+                                <field name="deepseek_model"/>
+                            </group>
+
+                            <group invisible="ai_provider != 'gemini'" string="Google Gemini Configuration">
+                                <field name="gemini_api_key" password="True" placeholder="AIzaSy... (or uses Primary Agent Key)"/>
+                                <field name="gemini_model"/>
+                            </group>
+
+                            <group invisible="ai_provider != 'anthropic'" string="Anthropic Claude Configuration">
+                                <field name="anthropic_api_key" password="True" placeholder="sk-ant-... (or uses Primary Agent Key)"/>
+                                <field name="anthropic_model"/>
+                            </group>
+
+                            <group invisible="ai_provider != 'custom'" string="Custom LLM Endpoint">
+                                <field name="custom_endpoint_url" placeholder="https://api.your-model.com/v1/chat/completions"/>
+                                <field name="custom_api_key" password="True"/>
+                                <field name="custom_model_name" placeholder="llama3"/>
+                            </group>
+                        </page>
+
+                        <!-- System Prompt & Persona Tab -->
+                        <page string="System Persona &amp; Instructions" name="system_prompt">
+                            <div class="alert alert-info" role="alert">
+                                <strong>Tip:</strong> Define your Agent's role, tone of voice, allowed database queries, and custom instructions here.
+                            </div>
+                            <field name="system_prompt" widget="text" placeholder="Enter system instructions..."/>
+                        </page>
+
+                        <!-- Meta Platforms (WhatsApp, FB, IG) Tab -->
+                        <page string="Meta &amp; WhatsApp Integration" name="meta_channels">
+                            <group string="Meta Webhook Handshake">
+                                <field name="meta_verify_token" readonly="1"/>
+                                <field name="meta_app_secret" password="True"/>
+                            </group>
+
+                            <div class="alert alert-secondary" role="alert">
+                                <strong>Webhook Callback URL:</strong> <code>https://your-domain.com/ai_agent/webhook/whatsapp</code>
+                                <br/>
+                                <strong>Verify Token:</strong> Copy the token above into Meta App Dashboard -> Webhooks.
+                            </div>
+
+                            <separator string="WhatsApp Cloud API"/>
+                            <group>
+                                <group>
+                                    <field name="enable_whatsapp" widget="boolean_toggle"/>
+                                    <field name="whatsapp_phone_number_id" invisible="not enable_whatsapp" placeholder="e.g. 104829104928102"/>
+                                    <field name="whatsapp_business_account_id" invisible="not enable_whatsapp"/>
+                                </group>
+                                <group>
+                                    <field name="whatsapp_access_token" password="True" invisible="not enable_whatsapp" placeholder="Permanent System User Token (EAA...)"/>
+                                </group>
+                            </group>
+
+                            <separator string="Facebook Messenger &amp; Instagram Direct"/>
+                            <group>
+                                <group string="Facebook Messenger">
+                                    <field name="enable_facebook" widget="boolean_toggle"/>
+                                    <field name="facebook_page_id" invisible="not enable_facebook"/>
+                                    <field name="facebook_page_access_token" password="True" invisible="not enable_facebook"/>
+                                </group>
+                                <group string="Instagram Direct">
+                                    <field name="enable_instagram" widget="boolean_toggle"/>
+                                    <field name="instagram_account_id" invisible="not enable_instagram"/>
+                                    <field name="instagram_access_token" password="True" invisible="not enable_instagram"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- AI Agent Config Kanban View -->
+    <record id="view_ai_agent_config_kanban" model="ir.ui.view">
+        <field name="name">ai.agent.config.kanban</field>
+        <field name="model">ai.agent.config</field>
+        <field name="arch" type="xml">
+            <kanban string="AI Agents" class="o_kanban_dashboard">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="ai_provider"/>
+                <field name="openai_model"/>
+                <field name="deepseek_model"/>
+                <field name="gemini_model"/>
+                <field name="description"/>
+                <field name="tag_1"/>
+                <field name="tag_2"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click oe_kanban_card" style="padding: 16px; border-radius: 12px; border: 1px solid #e0e0e0; min-height: 140px; box-shadow: 0 2px 4px rgba(0,0,0,0.04); background-color: #ffffff;">
+                            <div class="d-flex mb-3">
+                                <div class="o_kanban_image me-3" style="width: 52px; height: 52px; flex-shrink: 0; background-color: transparent;">
+                                    <img t-att-src="kanban_image('ai.agent.config', 'image_1920', record.id.raw_value)" alt="Avatar" style="width: 100%; height: 100%; object-fit: contain;"/>
+                                </div>
+                                <div class="d-flex flex-column justify-content-center">
+                                    <strong class="o_kanban_record_title" style="font-size: 18px; font-weight: 600; color: #111827; margin-bottom: 4px;"><field name="name"/></strong>
+                                    <div>
+                                        <t t-if="record.ai_provider.raw_value == 'openai'">
+                                            <span class="badge" style="border-radius: 6px; background-color: #10a37f; color: white; padding: 4px 8px; font-size: 12px; font-weight: 500;"><field name="openai_model"/></span>
+                                        </t>
+                                        <t t-if="record.ai_provider.raw_value == 'deepseek'">
+                                            <span class="badge" style="border-radius: 6px; background-color: #0066ff; color: white; padding: 4px 8px; font-size: 12px; font-weight: 500;"><field name="deepseek_model"/></span>
+                                        </t>
+                                        <t t-if="record.ai_provider.raw_value == 'gemini'">
+                                            <span class="badge" style="border-radius: 6px; background-color: #714B67; color: white; padding: 4px 8px; font-size: 12px; font-weight: 500;"><field name="gemini_model"/></span>
+                                        </t>
+                                        <t t-if="record.ai_provider.raw_value == 'anthropic'">
+                                            <span class="badge" style="border-radius: 6px; background-color: #d97706; color: white; padding: 4px 8px; font-size: 12px; font-weight: 500;">Claude 3.5</span>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="font-size: 13px; color: #6b7280; line-height: 1.5; margin-bottom: 12px;">
+                                <field name="description"/>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <span class="text-muted small"><i class="fa fa-key me-1"/>Agent Key Configured</span>
+                                <button name="action_open_chat" type="object" class="btn btn-sm btn-primary rounded-pill px-3">
+                                    <i class="fa fa-comments me-1"/>Chat
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- AI Agent Config Tree View -->
+    <record id="view_ai_agent_config_tree" model="ir.ui.view">
+        <field name="name">ai.agent.config.list</field>
+        <field name="model">ai.agent.config</field>
+        <field name="arch" type="xml">
+            <list string="AI Agents">
+                <field name="name"/>
+                <field name="ai_provider"/>
+                <field name="enable_whatsapp" widget="boolean_toggle"/>
+                <field name="enable_facebook" widget="boolean_toggle"/>
+                <field name="enable_instagram" widget="boolean_toggle"/>
+                <field name="total_conversations_count"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action for AI Agent Config -->
+    <record id="action_ai_agent_config" model="ir.actions.act_window">
+        <field name="name">Agents</field>
+        <field name="res_model">ai.agent.config</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure your AI Agent and connect Meta WhatsApp / Messenger channels!
+            </p>
+        </field>
+    </record>
+</odoo>

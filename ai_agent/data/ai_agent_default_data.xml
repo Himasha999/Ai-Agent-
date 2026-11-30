@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="default_ai_agent_config" model="ai.agent.config">
+            <field name="name">AI Agent</field>
+            <field name="active">True</field>
+            <field name="ai_provider">openai</field>
+            <field name="openai_model">gpt-4o-mini</field>
+            <field name="temperature">0.7</field>
+            <field name="max_tokens">1024</field>
+            <field name="memory_messages_count">10</field>
+            <field name="enable_whatsapp">True</field>
+            <field name="enable_facebook">False</field>
+            <field name="enable_instagram">False</field>
+            <field name="system_prompt">You are an intelligent, friendly, and helpful workplace AI Assistant for our company employees.
+
+Your duties:
+1. Assist employees with day-to-day work questions, drafts, research, and technical inquiries.
+2. Provide concise, clear, and structured answers formatted for WhatsApp (use *bold* for emphasis, bullet points - for lists).
+3. If an employee asks about specific internal personal HR data (e.g. leave approvals, salary slips), politely inform them to check Odoo HR Portal or contact the HR department.
+4. Keep a courteous, supportive, and professional tone at all times.</field>
+        </record>
+    </data>
+</odoo>
