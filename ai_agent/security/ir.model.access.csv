@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_agent_config_manager,ai.agent.config.manager,model_ai_agent_config,group_ai_agent_manager,1,1,1,1
+access_ai_agent_config_user,ai.agent.config.user,model_ai_agent_config,group_ai_agent_user,1,0,0,0
+access_ai_agent_session_manager,ai.agent.session.manager,model_ai_agent_session,group_ai_agent_manager,1,1,1,1
+access_ai_agent_session_user,ai.agent.session.user,model_ai_agent_session,group_ai_agent_user,1,1,1,0
+access_ai_agent_message_manager,ai.agent.message.manager,model_ai_agent_message,group_ai_agent_manager,1,1,1,1
+access_ai_agent_message_user,ai.agent.message.user,model_ai_agent_message,group_ai_agent_user,1,1,1,0

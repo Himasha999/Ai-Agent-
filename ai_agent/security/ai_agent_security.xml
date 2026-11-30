@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- AI Agent Privilege in Odoo 19 -->
+        <record model="res.groups.privilege" id="res_groups_privilege_ai_agent">
+            <field name="name">AI Agent</field>
+            <field name="category_id" ref="base.module_category_productivity"/>
+        </record>
+
+        <!-- AI Agent User Group -->
+        <record id="group_ai_agent_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="sequence">10</field>
+            <field name="privilege_id" ref="res_groups_privilege_ai_agent"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- AI Agent Administrator Group -->
+        <record id="group_ai_agent_manager" model="res.groups">
+            <field name="name">Administrator</field>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="res_groups_privilege_ai_agent"/>
+            <field name="implied_ids" eval="[(4, ref('group_ai_agent_user'))]"/>
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+    </data>
+</odoo>

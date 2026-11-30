@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- URL Action to open Full-Screen Ask AI Chat Studio -->
+    <record id="action_ask_ai_chat_studio" model="ir.actions.act_url">
+        <field name="name">Ask AI Studio</field>
+        <field name="url">/ask-ai</field>
+        <field name="target">self</field>
+    </record>
+
+    <!-- Top-Level App Menu (Deactivated so it is REMOVED from the Main Apps switcher) -->
+    <menuitem id="menu_ai_agent_root"
+              name="Ask AI"
+              web_icon="ai_agent,static/description/icon.png"
+              action="action_ask_ai_chat_studio"
+              active="False"
+              sequence="5"/>
+
+    <!-- Settings placed under Website Configuration (Accessible without appearing in Main Apps) -->
+    <menuitem id="menu_ai_agent_settings_website"
+              name="Fresh Mart AI Settings"
+              parent="website.menu_website_configuration"
+              action="action_ai_agent_config"
+              sequence="95"/>
+
+    <!-- Main Submenus -->
+    <menuitem id="menu_ai_agent_chat_studio"
+              name="💬 Ask AI Chat"
+              parent="menu_ai_agent_root"
+              action="action_ask_ai_chat_studio"
+              sequence="5"/>
+
+    <menuitem id="menu_ai_agent_conversations"
+              name="Conversations &amp; History"
+              parent="menu_ai_agent_root"
+              action="ai_agent_session_action"
+              sequence="10"/>
+
+    <menuitem id="menu_ai_agent_messages"
+              name="Message Logs"
+              parent="menu_ai_agent_root"
+              action="ai_agent_message_action"
+              sequence="20"/>
+
+    <menuitem id="menu_ai_agent_configuration"
+              name="Configuration"
+              parent="menu_ai_agent_root"
+              sequence="90"/>
+
+    <menuitem id="menu_ai_agent_settings"
+              name="AI Models &amp; API Keys"
+              parent="menu_ai_agent_configuration"
+              action="action_ai_agent_config"
+              sequence="10"/>
+
+    <menuitem id="menu_ai_agent_employees"
+              name="Employee Access"
+              parent="menu_ai_agent_configuration"
+              action="hr.open_view_employee_list_my"
+              sequence="20"/>
+</odoo>
