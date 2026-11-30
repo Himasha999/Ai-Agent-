@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Food City AI Shopping & Recipe Assistant Widget inherited into Website Layout -->
+    <template id="foodcity_ai_floating_widget" inherit_id="website.layout" name="Food City AI Assistant Widget">
+        <xpath expr="//div[@id='wrapwrap']" position="inside">
+
+            <!-- Floating Trigger Button -->
+            <div id="foodcity-ai-trigger" title="Chat with Fresh Mart AI Shopping Assistant">
+                <div class="fc-trigger-icon-wrap">
+                    <span class="fc-pulse-ring"></span>
+                    <span>🧑‍🍳</span>
+                </div>
+                <div class="fc-trigger-text">
+                    <span class="fc-trigger-title">Fresh Mart AI</span>
+                    <span class="fc-trigger-subtitle">Recipe Chef &amp; Shopper</span>
+                </div>
+            </div>
+
+            <!-- Floating AI Assistant Chat Window -->
+            <div id="foodcity-ai-widget">
+                <!-- Header -->
+                <div class="fc-header">
+                    <div class="fc-header-brand">
+                        <div class="fc-header-avatar">
+                            <span>🧑‍🍳</span>
+                        </div>
+                        <div class="fc-header-info">
+                            <h4>Fresh Mart AI Assistant</h4>
+                            <div class="fc-header-status">
+                                <span class="fc-status-dot"></span>
+                                <span>Online • Live Store Stock Matcher</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fc-header-actions">
+                        <button id="fc-btn-minimize" class="fc-btn-icon" title="Minimize">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button id="fc-btn-close" class="fc-btn-icon" title="Close">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Suggestion Chips Bar -->
+                <div class="fc-suggestions">
+                    <div class="fc-chip" data-query="chocolate cake ekak hdnn awshya badu mnwd">
+                        <span>🎂</span> Chocolate Cake බඩු
+                    </div>
+                    <div class="fc-chip" data-query="mata bread wala jam spread karana kama hadanna one karana badu tika one">
+                        <span>🍞🍓</span> Bread &amp; Jam Spread
+                    </div>
+                    <div class="fc-chip" data-query="butter cake recipe">
+                        <span>🥮</span> Butter Cake
+                    </div>
+                    <div class="fc-chip" data-query="cheesecake recipe ingredients">
+                        <span>🍰</span> Cheesecake Recipe
+                    </div>
+                    <div class="fc-chip" data-query="pancake hadanna ona badu">
+                        <span>🥞</span> Pancakes
+                    </div>
+                    <div class="fc-chip" data-query="do you have fresh salmon?">
+                        <span>🐟</span> Fresh Salmon
+                    </div>
+                    <div class="fc-chip" data-query="banana bread recipe">
+                        <span>🍞</span> Banana Loaf
+                    </div>
+                </div>
+
+                <!-- Messages Container -->
+                <div id="fc-messages" class="fc-messages">
+                    <!-- Default Welcome Message -->
+                    <div class="fc-msg fc-msg-assistant">
+                        <div class="fc-bubble">
+                            <strong>👋 ආයුබෝවන්! Welcome to Fresh Mart Food City!</strong>
+                            <p class="mt-2 mb-2" style="font-size: 13px;">
+                                මම ඔබේ <strong>Smart AI Recipe Chef &amp; Shopping Assistant</strong> 🛒🧑‍🍳.
+                            </p>
+                            <p class="mb-2" style="font-size: 13px;">
+                                ඔබට <strong>Chocolate Cake</strong>, <strong>Butter Cake</strong>, <strong>Cheesecake</strong>, හෝ රසවත් කෑමක් හදන්න අවශ්‍ය බඩු ලැයිස්තුව (Ingredients Checklist) පහසුවෙන් බලාගන්න මාගෙන් විමසන්න. අපේ store එකේ තියෙන බඩු ක්ෂණිකව Basket එකට Add කරගන්න පුළුවන්!
+                            </p>
+                            <div style="background: #f0fdf4; border: 1px dashed #86efac; border-radius: 6px; padding: 6px 10px; font-size: 12px; color: #166534;">
+                                💡 <em>Tip: ඉහත suggestion chips ඔබන්න හෝ ඔබේ ප්‍රශ්නය පහතින් සිංහලෙන් / Singlish වලින් ටයිප් කරන්න!</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Form -->
+                <form id="fc-chat-form" class="fc-input-bar">
+                    <input
+                        type="text"
+                        id="fc-chat-input"
+                        class="fc-input-field"
+                        placeholder="Type question (e.g. chocolate cake ekak hdnn awshya badu mnwd)..."
+                        autocomplete="off"
+                        required="required"
+                    />
+                    <button type="submit" class="fc-btn-send" title="Send message">
+                        <i class="fa fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+
+        </xpath>
+    </template>
+</odoo>
