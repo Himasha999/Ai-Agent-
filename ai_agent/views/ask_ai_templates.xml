@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Full-Screen Ask AI Chat Studio Template -->
+    <template id="ask_ai_chat_studio_template" name="Ask AI Chat Studio">
+        <html lang="en">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title><t t-esc="page_title"/></title>
+                <link rel="stylesheet" href="/web/static/lib/fontawesome/css/font-awesome.css"/>
+                <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+                <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+                <link rel="stylesheet" href="/ai_agent/static/src/css/ask_ai.css"/>
+            </head>
+            <body class="ask-ai-body">
+                <div class="ask-ai-layout">
+
+                    <!-- SIDEBAR -->
+                    <aside class="ask-ai-sidebar d-flex flex-column">
+                        <!-- Brand -->
+                        <div class="sidebar-header p-3 d-flex align-items-center justify-content-between border-bottom border-dark-subtle">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="ai-logo-icon">
+                                    <i class="fa fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-white">Odoo Ask AI</h6>
+                                    <span class="badge bg-primary-subtle text-primary small">Copilot v19.0</span>
+                                </div>
+                            </div>
+                            <a href="/odoo" class="btn btn-sm btn-outline-secondary text-white-50" title="Back to Odoo ERP">
+                                <i class="fa fa-th"></i>
+                            </a>
+                        </div>
+
+                        <!-- New Chat Button -->
+                        <div class="p-3">
+                            <button id="btn-new-chat" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold d-flex align-items-center justify-content-center gap-2 shadow-sm">
+                                <i class="fa fa-plus"></i> New Chat
+                            </button>
+                        </div>
+
+                        <!-- Persona Selector -->
+                        <div class="px-3 pb-2">
+                            <label class="text-white-50 small fw-bold mb-1 text-uppercase" style="font-size: 0.75rem;">AI Persona</label>
+                            <select id="ai-persona-select" class="form-select form-select-sm bg-dark text-white border-secondary">
+                                <option value="general" selected="selected">🤖 General Copilot</option>
+                                <option value="erp">💼 Odoo ERP &amp; Sales Analyst</option>
+                                <option value="hr">👥 HR &amp; Employee Assistant</option>
+                                <option value="code">💻 Odoo Developer &amp; Code</option>
+                            </select>
+                        </div>
+
+                        <!-- Chat History List -->
+                        <div class="sidebar-history flex-grow-1 overflow-y-auto px-2 py-2">
+                            <div class="text-white-50 small fw-bold px-2 mb-2 text-uppercase" style="font-size: 0.75rem;">Recent Conversations</div>
+                            <div id="sessions-list" class="d-flex flex-column gap-1">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- User Footer -->
+                        <div class="sidebar-footer p-3 border-top border-dark-subtle d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-2">
+                                <img t-att-src="user_avatar" class="rounded-circle" style="width: 34px; height: 34px; object-fit: cover;"/>
+                                <div class="overflow-hidden" style="max-width: 140px;">
+                                    <div class="text-white small fw-bold text-truncate"><t t-esc="user_name"/></div>
+                                    <span class="text-white-50 small text-truncate d-block"><t t-esc="employee.name if employee else 'Active User'"/></span>
+                                </div>
+                            </div>
+                            <a href="/odoo/action-ai_agent.action_ai_agent_config" class="btn btn-sm btn-link text-white-50" title="Settings">
+                                <i class="fa fa-cog"></i>
+                            </a>
+                        </div>
+                    </aside>
+
+                    <!-- MAIN CHAT CONTAINER -->
+                    <main class="ask-ai-main d-flex flex-column">
+
+                        <!-- Chat Top Navigation -->
+                        <header class="chat-header p-3 px-4 d-flex align-items-center justify-content-between border-bottom">
+                            <div class="d-flex align-items-center gap-3">
+                                <button id="sidebar-toggle" class="btn btn-sm btn-outline-secondary d-md-none">
+                                    <i class="fa fa-bars"></i>
+                                </button>
+                                <div>
+                                    <h5 id="current-chat-title" class="fw-bold mb-0 text-white">New Conversation</h5>
+                                    <span class="text-success small"><i class="fa fa-circle me-1" style="font-size: 8px;"></i> Live ERP Connected</span>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-dark border border-secondary text-light px-3 py-2 rounded-pill small">
+                                    <i class="fa fa-microchip text-primary me-1"></i> <span id="current-model-badge">Smart Copilot</span>
+                                </span>
+                                <button id="btn-clear-chat" class="btn btn-sm btn-outline-danger rounded-pill px-3" title="Clear Current Chat">
+                                    <i class="fa fa-trash-o"></i> Clear
+                                </button>
+                            </div>
+                        </header>
+
+                        <!-- Messages Scroll Area -->
+                        <div id="chat-messages-container" class="chat-messages flex-grow-1 overflow-y-auto p-4">
+                            <!-- Welcome Hero Screen (Shown when empty) -->
+                            <div id="welcome-screen" class="welcome-screen text-center my-auto py-5">
+                                <div class="ai-orb-icon mx-auto mb-3">
+                                    <i class="fa fa-magic fa-2x text-primary"></i>
+                                </div>
+                                <h2 class="fw-bold text-white mb-2">Welcome to Odoo Ask AI</h2>
+                                <p class="text-white-50 mb-4" style="max-width: 520px; margin: 0 auto;">
+                                    Your conversational intelligence agent for Odoo ERP insights, data summaries, code generation, and business writing.
+                                </p>
+
+                                <!-- Suggestion Prompt Cards -->
+                                <div class="row g-3 justify-content-center" style="max-width: 780px; margin: 0 auto;">
+                                    <div class="col-md-6">
+                                        <div class="card bg-dark border border-secondary rounded-4 p-3 suggestion-card text-start" data-prompt="Show me a summary of recent food market orders and total revenue.">
+                                            <div class="fw-bold text-white mb-1"><i class="fa fa-shopping-cart text-warning me-2"></i> Food Market &amp; Orders</div>
+                                            <span class="text-white-50 small">"Show me a summary of recent orders and total revenue"</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card bg-dark border border-secondary rounded-4 p-3 suggestion-card text-start" data-prompt="How many active employees are in our company and what are our departments?">
+                                            <div class="fw-bold text-white mb-1"><i class="fa fa-users text-info me-2"></i> HR &amp; Employee Metrics</div>
+                                            <span class="text-white-50 small">"How many active employees are in our company?"</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card bg-dark border border-secondary rounded-4 p-3 suggestion-card text-start" data-prompt="How do I create a custom model with state workflow in Odoo 19? Give code example.">
+                                            <div class="fw-bold text-white mb-1"><i class="fa fa-code text-success me-2"></i> Odoo Python Code</div>
+                                            <span class="text-white-50 small">"How do I create a custom model with state workflow?"</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card bg-dark border border-secondary rounded-4 p-3 suggestion-card text-start" data-prompt="Draft a professional client follow-up email regarding quotation approval.">
+                                            <div class="fw-bold text-white mb-1"><i class="fa fa-envelope text-danger me-2"></i> Business Writing</div>
+                                            <span class="text-white-50 small">"Draft a client follow-up email for quotation approval"</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Chat Messages List -->
+                            <div id="messages-list" class="d-flex flex-column gap-3" style="max-width: 860px; margin: 0 auto;">
+                                <!-- Populated dynamically -->
+                            </div>
+
+                            <!-- Typing Indicator -->
+                            <div id="typing-indicator" class="d-none mt-3" style="max-width: 860px; margin: 0 auto;">
+                                <div class="d-flex align-items-center gap-2 text-white-50 small bg-dark p-3 rounded-4 border border-secondary" style="width: fit-content;">
+                                    <div class="spinner-grow spinner-grow-sm text-primary" role="status"></div>
+                                    <span>AI Copilot is thinking...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input Bar -->
+                        <footer class="chat-input-area p-3 border-top">
+                            <div class="input-wrapper mx-auto position-relative" style="max-width: 860px;">
+                                <textarea id="prompt-input" class="form-control rounded-4 pe-5" rows="1" placeholder="Ask AI anything about Odoo, sales, employees, code... (Press Enter to send)"></textarea>
+                                <button id="btn-send-prompt" class="btn btn-primary rounded-circle position-absolute end-0 top-50 translate-middle-y me-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fa fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <div class="text-center text-white-50 mt-2" style="font-size: 0.72rem;">
+                                Ask AI may produce inaccurate information. Always verify company-sensitive records.
+                            </div>
+                        </footer>
+
+                    </main>
+                </div>
+
+                <!-- Scripts -->
+                <script src="/ai_agent/static/src/js/ask_ai.js"></script>
+            </body>
+        </html>
+    </template>
+</odoo>
